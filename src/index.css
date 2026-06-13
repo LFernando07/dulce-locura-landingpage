@@ -1,0 +1,230 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Pacifico&family=Satisfy&family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@400;500;700&family=Great+Vibes&display=swap");
+
+:root {
+  /* ── Paleta oficial Dulce Locura (actualizada por cliente) ── */
+  --red-primary: #c0181c; /* Fondo banner, botones principales */
+  --red-dark: #8b0000; /* Sombras, hover oscuro de botones */
+  --cream-white: #fff5e1; /* Fondo general del sitio, interior de tarjetas */
+  --gold: #d4a017; /* Subtítulos, íconos decorativos, separadores */
+  --gold-light: #f0c040; /* Destellos, bordes hover, estrellas */
+  --choco: #5c2d0a; /* Textos principales, descripciones, footer */
+  --white: #ffffff; /* Texto sobre fondos rojos, overlays */
+  --pink-heart: #ff6b7a; /* Íconos de corazón, detalles festivos */
+
+  /* Alias de compatibilidad */
+  --pink-soft: #ff6b7a; /* = pink-heart */
+  --pink-baby: #f4a9b0; /* = pink-heart */
+  --crimson: #c0181c; /* = red-primary */
+  --black: #5c2d0a; /* = choco (texto oscuro principal) */
+  --brown-mid: #8b0000; /* = red-dark */
+
+  /* Paleta extendida */
+  --peach: #e99d6b;
+  --caramel: #d97d54;
+  --caramel-light: #f4a261;
+  --vanilla: #fff5e1; /* = cream-white */
+  --gray-dark: #2a2a2a;
+
+  /* ── Tipografías ── */
+  --font-display: "Dancing Script", cursive; /* Cursiva para nombres/heroes */
+  --font-pacifico: "Pacifico", cursive; /* Alternativa festiva para el logo */
+  --font-great: "Great Vibes", cursive; /* Gran cursiva decorativa */
+  --font-serif: "Playfair Display", serif; /* Títulos de sección, slogan */
+  --font-body:
+    "Nunito", "Quicksand", sans-serif; /* Cuerpo, descripciones, footer */
+  --font-sans: "Nunito", sans-serif; /* Labels, badges, UI elementos */
+
+  /* ── Easing cinemático ── */
+  --ease-cinema: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
+
+  /* ── Timing ── */
+  --duration-fast: 0.2s;
+  --duration-base: 0.4s;
+  --duration-slow: 0.8s;
+  --duration-cinematic: 1.2s;
+}
+
+/* ── Base Resets ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Lenis handles smooth scroll — keep default scroll-behavior */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream-white);
+  color: var(--black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scroll Progress Bar ───────────────────────────────────────────────────── */
+.scroll-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    var(--red-primary),
+    var(--gold),
+    var(--red-primary)
+  );
+  background-size: 200% 100%;
+  width: 0%;
+  transform-origin: left;
+  animation: shimmerBar 3s linear infinite;
+}
+
+@keyframes shimmerBar {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* ── Custom Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--choco);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--red-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red-dark);
+}
+
+/* ── Interactive Focus ─────────────────────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── CSS Particles ─────────────────────────────────────────────────────────── */
+@keyframes floatUp {
+  0% {
+    transform: translateY(105vh) translateX(0) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.5;
+  }
+
+  90% {
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translateY(-10vh) translateX(40px) scale(0.4) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: floatUp infinite linear;
+}
+
+/* ── Noise Overlay ─────────────────────────────────────────────────────────── */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Section Padding ───────────────────────────────────────────────────────── */
+.section-padding {
+  padding: 100px 24px;
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding: 130px 80px;
+  }
+}
+
+/* ── Typography Utilities ──────────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.text-italic {
+  font-style: italic;
+}
+
+/* ── Selection color ───────────────────────────────────────────────────────── */
+::selection {
+  background: var(--red-primary);
+  color: var(--cream-white);
+}
+
+/* ── Reduced Motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+
+  .particle {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
