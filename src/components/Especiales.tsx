@@ -204,10 +204,9 @@ function TiltCard({
             fontFamily: 'var(--font-sans)',
             fontSize: '0.7rem',
             fontWeight: 700,
-            color: 'var(--gold)',
+            color: 'var(--gold-light)',
             textTransform: 'uppercase',
             letterSpacing: '2px',
-            opacity: 0.7,
           }}
         >
           {item.tag}
@@ -554,9 +553,25 @@ export default function Especiales() {
       id: 1,
       badge: '¡Tiempo limitado!',
       name: 'Gelatina de Cerveza',
-      desc: 'Gelatina artesanal gelatina de piña que simula ser cerveza con capa de espuma de vainilla celestial.',
-      price: '$35',
-      tag: 'Cerveza Clara',
+      desc: 'Tarro personalizado de gelatina artesanal de piña que simula ser cerveza con capa de espuma.',
+      price: '$140',
+      tag: 'Paquete 1',
+    },
+    {
+      id: 2,
+      badge: '¡Tiempo limitado!',
+      name: 'Gelatina de Cerveza',
+      desc: 'Tarro personalizado + 1 cerveza, de gelatina artesanal de piña que simulan ser de cerveza con capa de espuma.',
+      price: '$160',
+      tag: 'Paquete 2',
+    },
+    {
+      id: 3,
+      badge: '¡Tiempo limitado!',
+      name: 'Gelatina de Cerveza',
+      desc: '3 vasos tequileros de gelatina que simulan ser de cerveza con capa de espuma celestial.',
+      price: '$180',
+      tag: 'Paquete 3',
     },
   ];
 
@@ -625,7 +640,7 @@ export default function Especiales() {
             fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
             fontWeight: "bold",
             textAlign: 'center',
-            marginBottom: '70px',
+            marginBottom: '40px',
             color: 'var(--choco)',
             lineHeight: 1.2,
           }}

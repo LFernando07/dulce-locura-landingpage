@@ -95,8 +95,8 @@ const MENU_DATA: MenuItem[] = [
   },
   // Con Fruta
   {
-    id: 7, category: 'fruta', name: 'Pay con Fruta', price: '$30', picture: imgPayFruta,
-    desc: 'Base crujiente de galleta con crema pastelera y fruta fresca variada.',
+    id: 7, category: 'fruta', name: 'Pay Tortuga', price: '$30', picture: imgPayFruta,
+    desc: 'Base de galleta con relleno queso crema bañado de chocolate hersheys, nuez y lechera.',
     cardColor: '#FF6B7A', textColor: '#5C2D0A', accentColor: '#C0181C', splashColor: '#FFD0D1'
   },
   {
