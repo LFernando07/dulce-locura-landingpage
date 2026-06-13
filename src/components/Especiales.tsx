@@ -3,6 +3,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import gelatinaImg from '../assets/gelatina_cerveza.png';
+import paquete1 from '../assets/cerveza-paquete1.png';
+import paquete2 from '../assets/cerveza-paquete2.png';
+import paquete3 from '../assets/cerveza-paquete3.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,6 +66,7 @@ interface SpecialItem {
   desc: string;
   price: string;
   tag: string;
+  image: string;
 }
 
 function TiltCard({
@@ -160,7 +164,7 @@ function TiltCard({
         }}
       >
         <img
-          src={gelatinaImg}
+          src={item.image}
           alt={item.name}
           loading="lazy"
           style={{
@@ -556,6 +560,7 @@ export default function Especiales() {
       desc: 'Tarro personalizado de gelatina artesanal de piña que simula ser cerveza con capa de espuma.',
       price: '$140',
       tag: 'Paquete 1',
+      image: paquete1
     },
     {
       id: 2,
@@ -564,6 +569,7 @@ export default function Especiales() {
       desc: 'Tarro personalizado + 1 cerveza, de gelatina artesanal de piña que simulan ser de cerveza con capa de espuma.',
       price: '$160',
       tag: 'Paquete 2',
+      image: paquete2
     },
     {
       id: 3,
@@ -572,6 +578,7 @@ export default function Especiales() {
       desc: '3 vasos tequileros de gelatina que simulan ser de cerveza con capa de espuma celestial.',
       price: '$180',
       tag: 'Paquete 3',
+      image: paquete3
     },
   ];
 

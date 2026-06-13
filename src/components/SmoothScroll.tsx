@@ -4,17 +4,13 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { setLenis } from '../utils/lenisUtils';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollProps {
   children: ReactNode;
 }
-
-let lenisInstance: Lenis | null = null;
-
-// Export getter for other components that need to access lenis (e.g. to pause it)
-export const getLenis = () => lenisInstance;
 
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -31,7 +27,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       touchMultiplier: 1.5,
     });
 
-    lenisInstance = lenis;
+    setLenis(lenis);
 
     // Sync Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
@@ -43,7 +39,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
 
     return () => {
       lenis.destroy();
-      lenisInstance = null;
+      setLenis(null);
       gsap.ticker.remove((time) => {
         lenis.raf(time * 1000);
       });

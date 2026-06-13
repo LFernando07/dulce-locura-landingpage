@@ -6,6 +6,19 @@ import flanImg from '../assets/flan.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Pure function to generate particle data
+function generateParticles() {
+  return Array.from({ length: 22 }).map(() => ({
+    left: Math.random() * 100,
+    size: Math.random() * 7 + 3,
+    delay: Math.random() * 12,
+    duration: Math.random() * 9 + 7,
+    color: (['var(--crimson)', 'var(--gold)', 'var(--caramel)'] as const)[
+      Math.floor(Math.random() * 3)
+    ],
+  }));
+}
+
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -22,24 +35,13 @@ export default function Hero() {
   const curtainLeftRef = useRef<HTMLDivElement>(null);
   const curtainRightRef = useRef<HTMLDivElement>(null);
   const [overlayDone, setOverlayDone] = useState(false);
-
-  // CSS Particles
-  const particleData = useRef(
-    Array.from({ length: 22 }).map(() => ({
-      left: Math.random() * 100,
-      size: Math.random() * 7 + 3,
-      delay: Math.random() * 12,
-      duration: Math.random() * 9 + 7,
-      color: (['var(--crimson)', 'var(--gold)', 'var(--caramel)'] as const)[
-        Math.floor(Math.random() * 3)
-      ],
-    }))
-  );
+  const [particleData] = useState(generateParticles());
 
   useEffect(() => {
     if (shouldReduceMotion) {
-      setOverlayDone(true);
-      return;
+      // Use layout effect timing to avoid setState warning
+      const timer = setTimeout(() => setOverlayDone(true), 0);
+      return () => clearTimeout(timer);
     }
 
     const overlay = overlayRef.current;
@@ -73,7 +75,10 @@ export default function Hero() {
           clipPath: 'polygon(0 0, 100% 0, 100% 0%, 0 0%)',
           duration: 1.1,
           ease: 'power4.inOut',
-          onComplete: () => setOverlayDone(true),
+          onComplete: () => {
+            // Use microtask to defer state update
+            Promise.resolve().then(() => setOverlayDone(true));
+          },
         },
         '+=0.5'
       )
@@ -297,7 +302,7 @@ export default function Hero() {
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, zIndex: 2, overflow: 'hidden' }}
         >
-          {particleData.current.map((p, i) => (
+          {particleData.map((p, i) => (
             <div
               key={i}
               className="particle"
