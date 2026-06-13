@@ -20,7 +20,7 @@ import imgGelatina from '../assets/gelatinaVaso.png';
 import imgUvasCrema from '../assets/uvasCrema.png';
 import imgUvasNutella from '../assets/uvasNutella.png';
 import imgFresasCrema from '../assets/fresasCrema.png';
-import imgDuraznosCrema from '../assets/duraznosNutella.png';
+import imgDuraznosCrema from '../assets/duraznosCrema.png';
 import imgDuraznosNutella from '../assets/duraznosNutella.png';
 import nachos from '../assets/nachos.png';
 import chantilly from '../assets/postresChantilly.png';
