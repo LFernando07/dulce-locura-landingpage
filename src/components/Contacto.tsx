@@ -31,7 +31,7 @@ export default function Contacto() {
     },
     {
       name: 'WhatsApp',
-      handle: '+52 1 55 4004 1797',
+      handle: '+52 55 4004 1797',
       href: 'https://wa.me/5215540041797',
       color: '#25D366', // WhatsApp Green
       active: true,
@@ -43,7 +43,7 @@ export default function Contacto() {
     },
     {
       name: 'Teléfono',
-      handle: '+52 1 55 4004 1797',
+      handle: '+52 55 4004 1797',
       href: 'tel:+5215540041797',
       color: 'var(--brown-mid)', // Custom brown
       active: true,
